@@ -15,7 +15,7 @@ spec:
         app: checkout
     spec:
       containers:
-        - name: checkout job
+        - name: checkout
           image: nginxdemos/hello:plain-text
           ports:
             - containerPort: 80
