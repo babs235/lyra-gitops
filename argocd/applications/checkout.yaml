@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:babs235/lyra-gitops.git
+    repoURL: https://github.com/babs235/lyra-gitops.git
     targetRevision: main
     path: apps/checkout/raw
   destination:
