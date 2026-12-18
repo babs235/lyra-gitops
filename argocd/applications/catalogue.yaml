@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: catalogue-helm
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/babs235/lyra-gitops.git
+    targetRevision: main
+    path: apps/catalogue/chart
+    helm:
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: catalogue-helm
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
