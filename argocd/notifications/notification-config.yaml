@@ -4,6 +4,8 @@ metadata:
   name: argocd-notifications-cm
   namespace: argocd
 data:
+  service.webhook.lab: |
+    url: http://catalogue.default.svc.cluster.local
   trigger.on-sync-failed: |
     - when: app.status.operationState != nil and app.status.operationState.phase in ['Error', 'Failed']
       send: [app-sync-failed]
@@ -11,14 +13,16 @@ data:
     - when: app.status.health.status == 'Degraded'
       send: [app-health-degraded]
   template.app-sync-failed: |
-    message: |
-      Échec de synchronisation sur {{.app.metadata.name}} : {{.app.status.operationState.message}}
+    webhook:
+      lab:
+        method: POST
+        path: /post
+        body: |
+          {"application":"{{.app.metadata.name}}","message":"Échec de synchronisation"}
   template.app-health-degraded: |
-    message: |
-      Application dégradée : {{.app.metadata.name}}
-  subscriptions: |
-    - recipients:
-        - console
-      triggers:
-        - on-sync-failed
-        - on-health-degraded
+    webhook:
+      lab:
+        method: POST
+        path: /post
+        body: |
+          {"application":"{{.app.metadata.name}}","message":"Application dégradée"}

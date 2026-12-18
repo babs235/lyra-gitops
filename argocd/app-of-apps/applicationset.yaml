@@ -13,6 +13,9 @@ spec:
   template:
     metadata:
       name: checkout-{{path.basename}}
+      annotations:
+        notifications.argoproj.io/subscribe.on-sync-failed.lab: ""
+        notifications.argoproj.io/subscribe.on-health-degraded.lab: ""
     spec:
       project: default
       source:
