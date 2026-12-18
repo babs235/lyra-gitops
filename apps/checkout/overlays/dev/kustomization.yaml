@@ -5,6 +5,3 @@ resources:
 replicas:
   - name: checkout
     count: 1
-images:
-  - name: nginxdemos/hello
-    newTag: does-not-exist
