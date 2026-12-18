@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-notifications-cm
+  namespace: argocd
+data:
+  subscriptions: |
+    - recipients:
+        - console
+      triggers:
+        - on-sync-failed
+        - on-health-degraded
