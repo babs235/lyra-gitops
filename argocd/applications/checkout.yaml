@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/babs235/lyra-gitops.git
     targetRevision: main
-    path: apps/checkout/raw
+    path: apps/checkout/overlays/staging
   destination:
     server: https://kubernetes.default.svc
     namespace: default
