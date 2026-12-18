@@ -4,6 +4,18 @@ metadata:
   name: argocd-notifications-cm
   namespace: argocd
 data:
+  trigger.on-sync-failed: |
+    - when: app.status.operationState != nil and app.status.operationState.phase in ['Error', 'Failed']
+      send: [app-sync-failed]
+  trigger.on-health-degraded: |
+    - when: app.status.health.status == 'Degraded'
+      send: [app-health-degraded]
+  template.app-sync-failed: |
+    message: |
+      Échec de synchronisation sur {{.app.metadata.name}} : {{.app.status.operationState.message}}
+  template.app-health-degraded: |
+    message: |
+      Application dégradée : {{.app.metadata.name}}
   subscriptions: |
     - recipients:
         - console
