@@ -8,13 +8,3 @@ replicas:
 images:
   - name: nginxdemos/hello
     newTag: does-not-exist
-patches:
-  - target:
-      group: apps
-      version: v1
-      kind: Deployment
-      name: checkout
-    patch: |-
-      - op: add
-        path: /spec/progressDeadlineSeconds
-        value: 30
