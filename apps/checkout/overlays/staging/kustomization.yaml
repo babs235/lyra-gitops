@@ -5,6 +5,3 @@ resources:
 replicas:
   - name: checkout
     count: 2
-images:
-  - name: nginxdemos/hello
-    newTag: v9-ne-existe-pas
